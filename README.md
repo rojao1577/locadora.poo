@@ -1,191 +1,163 @@
-#  LocaFácil
+# LocaFácil
 
-Sistema de gerenciamento de locação de veículos desenvolvido como projeto da disciplina de **Programação Orientada a Objetos** da **Universidade Federal do Agreste de Pernambuco (UFAPE)**.
+Sistema web para gerenciamento de uma locadora de veículos, desenvolvido como projeto da disciplina de **Programação Orientada a Objetos** da **Universidade Federal do Agreste de Pernambuco (UFAPE)**.
 
-##  Informações Acadêmicas
-
-* **Universidade:** Universidade Federal do Agreste de Pernambuco (UFAPE)
-* **Curso:** Ciência da Computação
-* **Disciplina:** Programação Orientada a Objetos
-* **Professor:** Igor Medeiros Vanderlei
-* **Período:** II
-* **Turno:** Noite
-
-##  Equipe
-
-* João Gabriel
-* João Vitor
-* José Erasmo Barros
-* Lucas Fraga
+O projeto foi desenvolvido com arquitetura cliente-servidor, utilizando **Spring Boot** no backend, **Next.js** no frontend, **PostgreSQL** para persistência dos dados e **Docker** para execução integrada dos serviços.
 
 ---
 
-#  Sobre o Projeto
+## Informações Acadêmicas
 
-O **LocaFácil** é uma aplicação cliente-servidor desenvolvida para gerenciar o processo de locação de veículos, permitindo o cadastro de clientes, funcionários, veículos e categorias, além do controle de locações, pagamentos e disponibilidade dos automóveis.
-
-O projeto foi desenvolvido seguindo os princípios da Programação Orientada a Objetos e a arquitetura proposta pela disciplina.
-
----
-
-#  Arquitetura
-
-## Back-end
-
-* Java
-* Spring Boot
-* Spring Data JPA
-* PostgreSQL (ou MySQL)
-* API REST
-* JSON
-
-Arquitetura em camadas:
-
-```
-Controller (REST)
-
-↓
-
-Fachada
-
-↓
-
-Service
-
-↓
-
-Repository (JPA)
-
-↓
-
-Model
-```
-
-## Front-end
-
-Tecnologia escolhida pela equipe:
-
-* React.js *(ou Vue.js / Flutter / React Native, conforme a implementação)*
+- **Universidade:** Universidade Federal do Agreste de Pernambuco (UFAPE)
+- **Curso:** Ciência da Computação
+- **Disciplina:** Programação Orientada a Objetos
+- **Professor:** Igor Medeiros Vanderlei
+- **Período:** II
+- **Turno:** Noite
 
 ---
 
-#  Modelo de Domínio
+## Equipe
 
-O sistema é composto pelas seguintes entidades:
-
-* Pessoa (abstrata)
-* Cliente
-* Funcionário
-* Veículo
-* Categoria
-* Locação
-* ItemLocação
-* Pagamento
-* StatusVeiculo (Enum)
-
-O modelo utiliza:
-
-* Herança
-* Encapsulamento
-* Associação entre classes
-* Enumerações
-* Polimorfismo
+- João Gabriel
+- João Vitor
+- José Erasmo Barros
+- Lucas Fraga
 
 ---
 
-#  Funcionalidades
+## Sobre o Projeto
 
-* Cadastro de clientes
-* Cadastro de funcionários
-* Cadastro de veículos
-* Cadastro de categorias
-* Registro de locações
-* Controle de disponibilidade
-* Registro de pagamentos
-* Cálculo de diárias
-* Cálculo de multas
-* Finalização de locações
-* Verificação de inadimplência
+O **LocaFácil** foi desenvolvido para centralizar as principais operações de uma locadora de veículos em um único sistema.
 
----
+A aplicação permite gerenciar:
 
-#  Tecnologias
+- clientes;
+- funcionários;
+- categorias de veículos;
+- veículos;
+- locações;
+- itens de locação;
+- pagamentos.
 
-### Back-end
-
-* Java 21
-* Spring Boot
-* Spring Data JPA
-* Maven
-* PostgreSQL
-
-### Front-end
-
-* React.js
-
-### Ferramentas
-
-* Git
-* GitHub
-* Postman
-* IntelliJ IDEA
-* VS Code
+Além dos cadastros básicos, o sistema aplica regras de negócio relacionadas ao processo de locação, como controle da disponibilidade dos veículos, cálculo do valor da diária, cálculo do valor total da locação, verificação de inadimplência e finalização da locação com devolução do veículo.
 
 ---
 
-#  Testes
+## Principais Funcionalidades
 
-O projeto contempla:
+### Clientes
 
-* Testes Unitários
-* Testes de Integração
-* Testes de API
-* Testes de Interface
+- Cadastro de clientes
+- Listagem de clientes
+- Exclusão de clientes
+- Validação de CPF
+- Controle de score de crédito
+- Verificação de inadimplência
+
+### Funcionários
+
+- Cadastro de funcionários
+- Listagem de funcionários
+- Exclusão de funcionários
+- Validação de CPF
+- Validação de cargo
+- Validação de salário
+
+### Categorias
+
+- Cadastro de categorias
+- Listagem de categorias
+- Exclusão de categorias
+- Definição do valor base da diária
+- Validação para impedir remoção de categorias vinculadas a veículos
+
+### Veículos
+
+- Cadastro de veículos
+- Listagem de veículos
+- Exclusão de veículos
+- Associação entre veículo e categoria
+- Controle de status:
+  - `DISPONIVEL`
+  - `ALUGADO`
+  - `MANUTENCAO`
+
+### Locações
+
+- Registro de locações
+- Associação de cliente, funcionário e veículo
+- Criação dos itens da locação
+- Cálculo automático da quantidade de dias
+- Cálculo do valor total da locação
+- Alteração do status do veículo para `ALUGADO`
+- Finalização da locação
+- Registro da data de devolução
+- Cálculo de multa quando aplicável
+- Retorno do veículo para o status `DISPONIVEL`
+
+### Itens de Locação
+
+- Criação automática durante o registro da locação
+- Associação entre locação e veículo
+- Registro do valor da diária
+- Registro da quantidade de dias
+
+### Pagamentos
+
+- Cadastro de pagamentos
+- Listagem de pagamentos
+- Exclusão de pagamentos
+- Associação do pagamento a uma locação
+- Validação de valor, data e forma de pagamento
 
 ---
 
-#  Organização do Projeto
+## Modelo de Domínio
 
-```
-src
-├── controller
-├── fachada
-├── service
-├── repository
-├── model
-├── dto
-├── exception
-├── config
-└── tests
-```
+As principais classes do domínio são:
 
----
+- `Pessoa`
+- `Cliente`
+- `Funcionario`
+- `Categoria`
+- `Veiculo`
+- `Locacao`
+- `ItemLocacao`
+- `Pagamento`
+- `StatusVeiculo`
 
-#  Requisitos Atendidos
+A classe `Pessoa` é abstrata e serve como base para `Cliente` e `Funcionario`.
 
-* ✔ Herança
-* ✔ Polimorfismo
-* ✔ Encapsulamento
-* ✔ Associação entre classes
-* ✔ Interfaces entre camadas
-* ✔ Arquitetura Cliente-Servidor
-* ✔ Comunicação JSON
-* ✔ Git e GitHub
-* ✔ Documentação
-* ✔ Organização em pacotes
+O projeto utiliza conceitos de Programação Orientada a Objetos como:
+
+- encapsulamento;
+- herança;
+- abstração;
+- polimorfismo;
+- associações entre objetos;
+- interfaces;
+- enumerações.
 
 ---
 
-#  Diagrama de Classes
+## Arquitetura da Aplicação
 
-O modelo de domínio foi elaborado utilizando UML, contemplando as principais entidades do sistema e seus relacionamentos.
+O projeto utiliza uma arquitetura cliente-servidor organizada em camadas.
 
----
-
-# 🚀 Possíveis Melhorias
-
-* Autenticação JWT
-* Upload de documentos
-* Geração de relatórios em PDF
-* Internacionalização
-* Integração com mapas
+```text
+Frontend - Next.js / React
+          ↓
+      API REST / JSON
+          ↓
+      Controllers
+          ↓
+     DTOs / Conversores
+          ↓
+        Fachada
+          ↓
+ Cadastros / Regras de Negócio
+          ↓
+   Repositories - Spring Data JPA
+          ↓
+      PostgreSQL
